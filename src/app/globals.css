@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    @apply bg-bone text-ink;
+    font-feature-settings: "ss01", "ss02", "cv11";
+  }
+
+  body {
+    background-image:
+      radial-gradient(rgba(198, 107, 61, 0.04) 1px, transparent 1px),
+      linear-gradient(180deg, #FAF7F2 0%, #F5F1EA 100%);
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  ::selection {
+    background: #C66B3D;
+    color: #FFFDF8;
+  }
+}
+
+@layer components {
+  .editorial-title {
+    @apply font-serif tracking-tight;
+    font-feature-settings: "dlig", "liga";
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(236, 229, 216, 0.4) 0%,
+      rgba(236, 229, 216, 0.9) 50%,
+      rgba(236, 229, 216, 0.4) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .paper-texture {
+    background-color: #FFFDF8;
+    background-image:
+      radial-gradient(rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+      radial-gradient(rgba(28, 26, 23, 0.03) 1px, transparent 1px);
+    background-size: 6px 6px, 13px 13px;
+    background-position: 0 0, 3px 3px;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-cream hover:bg-ink-soft active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn text-ink hover:bg-bone-200;
+  }
+
+  .btn-clay {
+    @apply btn bg-clay-500 text-cream hover:bg-clay-600 active:scale-[0.98];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-cream/60 px-3 py-1 text-xs text-ink-soft backdrop-blur;
+  }
+}
